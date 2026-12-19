@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>军师爱丽丝 · 私人聊天分析工作台</title>
+<link rel="stylesheet" href="./panel.css">
+<script src="./panel.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="归档与角色栏">
+    <div class="brand-bar">
+      <div class="brand-mark">
+        <svg class="halo-emblem" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" fill="none" stroke="#3CE0F5" stroke-width="2"/>
+          <rect x="8" y="8" width="16" height="16" fill="none" stroke="#3CE0F5" stroke-width="1.6"/>
+          <rect x="13" y="13" width="6" height="6" fill="#3CE0F5"/>
+          <path d="M1 10h2M29 22h2M10 1v2M22 29v2" stroke="#F0A868" stroke-width="2"/>
+        </svg>
+        <div class="brand-copy">
+          <strong class="brand-name">军师爱丽丝</strong>
+          <span class="local-tag">本机聊天档案</span>
+        </div>
+      </div>
+      <button id="pet" type="button" aria-label="启动像素桌宠小爱丽丝" title="启动小爱丽丝 · 单击桌宠打开功能栏和用量面板"><img alt="" src="./aris-pixel.png"></button>
+      <button type="button" id="quit" class="btn-quit" title="退出工作台" aria-label="退出工作台">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10.5 11l3-3-3-3M13 8H6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+        </svg>
+        <span>退出</span>
+      </button>
+    </div>
+
+    <div class="roster-bar">
+      <div class="roster-meta">
+        <span class="roster-kicker">ARCHIVE</span>
+        <span id="count" class="roster-count">0 人</span>
+      </div>
+      <button type="button" id="new" class="btn-import">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+        </svg>
+        <span>导入聊天</span>
+      </button>
+    </div>
+
+    <div class="wx-launch">
+      <button type="button" id="connectWx"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 14H7l-4 2 1-4C-1 7 3 1 9 1c5 0 8 3 8 7"/><path d="M15 8c7 0 8 7 4 9l.5 2-3-1c-8 .5-10-10-1.5-10Z"/><path d="M6 6h1m3 0h1m2 7h1m3 0h1"/></svg>连接本机微信<span>›</span></button>
+      <button type="button" id="syncWx" hidden>同步此人</button>
+    </div>
+
+    <div id="list" class="roster-list" role="region" aria-label="已导入联系人列表"></div>
+
+    <div class="aris-note">
+      <b>天童爱丽丝</b>
+      <p id="guide">Sensei，冒险的第一步，是选一份聊天存档！</p>
+    </div>
+    <div class="aris-stage" aria-hidden="true">
+      <div class="aris-ribbon"></div>
+      <svg class="aris-reticle" viewBox="0 0 340 220" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <pattern id="aris-dots" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#3CE0F5" fill-opacity="0.22"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="76" width="340" height="144" fill="url(#aris-dots)"/>
+        <path d="M18 32h18M18 32v18M322 44h-16M322 44v16" fill="none" stroke="#3CE0F5" stroke-width="1.5" stroke-opacity="0.65"/>
+        <rect x="274" y="18" width="22" height="22" fill="none" stroke="#3CE0F5" stroke-width="1.4" stroke-opacity="0.5"/>
+        <rect x="280" y="24" width="10" height="10" fill="none" stroke="#F0A868" stroke-width="1.2" stroke-opacity="0.7"/>
+        <line x1="16" y1="74" x2="112" y2="74" stroke="#F0A868" stroke-width="1.5" stroke-opacity="0.6"/>
+      </svg>
+      <img class="aris-hero-img" src="./aris-hero.png" alt="">
+      <div class="aris-plate">
+        <span>MILLENNIUM // GAME DEV</span>
+        <b>ARIS</b>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-stage">
+    <section id="workspace" class="workspace" hidden>
+      <header class="ws-top">
+        <div class="ws-head">
+          <div class="ws-identity">
+            <div class="ws-name-row">
+              <span class="ws-file-tag" aria-hidden="true">LOG</span>
+              <h1 id="name" class="ws-name"></h1>
+            </div>
+            <div class="ws-facts">
+              <span class="fact-item"><em class="fact-label">总量</em><strong id="total"></strong></span>
+              <span class="fact-item"><em class="fact-label">来源</em><strong id="origin"></strong></span>
+              <span class="fact-item fact-coverage"><em class="fact-label">跨度</em><strong id="coverage"></strong></span>
+            </div>
+          </div>
+
+          <div class="ws-tabs" role="group" aria-label="功能视图切换">
+            <button type="button" id="reports" class="tab-btn on">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M3 2.5h10v11H3zM5.5 6h5M5.5 9h5M5.5 11.5h3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span>分析报告</span>
+            </button>
+            <button type="button" id="lookup" class="tab-btn">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10.5 10.5L14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+              </svg>
+              <span>原文回查</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ws-controls" aria-label="时间范围与生成控制">
+          <div class="range-group">
+            <span class="ctrl-kicker">区间</span>
+            <div id="ranges" class="range-pills" role="group" aria-label="快捷日期范围">
+              <button type="button" data-days="0" class="on">全部</button>
+              <button type="button" data-days="30">近 30 天</button>
+              <button type="button" data-days="90">近 90 天</button>
+            </div>
+          </div>
+
+          <div class="date-pair">
+            <label class="date-field" for="since">
+              <span>起</span>
+              <input type="date" id="since">
+            </label>
+            <span class="date-sep" aria-hidden="true">—</span>
+            <label class="date-field" for="until">
+              <span>止</span>
+              <input type="date" id="until">
+            </label>
+          </div>
+
+          <button type="button" id="askAI" class="btn-ai">✦ AI 评分</button>
+          <button type="button" id="analyze" class="btn-analyze">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M2.5 12.5V8M6.5 12.5V4.5M10.5 12.5V6.5M14 12.5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+            </svg>
+            <span>生成报告</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="reportPanel" class="panel-body">
+        <div id="noReport" class="empty-report">
+          <div class="empty-card">
+            <div class="aris-mood mood-think empty-chibi" aria-hidden="true"></div>
+            <div class="empty-copy">
+              <span class="empty-kicker">READY TO ANALYZE</span>
+              <h2>Sensei，要从哪一天开始读呢？</h2>
+              <p>选好日期，再点「生成报告」。爱丽丝会整理谁先开口、哪天聊得最多，还有你们平常隔多久回复。</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="results" class="results-stage" hidden>
+          <div class="results-bar">
+            <div class="history-wrap">
+              <label for="history" class="history-label">历史版本</label>
+              <select id="history" class="history-select"></select>
+            </div>
+            <span id="versionHint" class="version-hint"></span>
+            <div class="results-actions">
+              <button type="button" id="openReport" class="btn-tool" title="在新标签页中阅读独立报告">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M6 3H2v11h11v-4M8 2h6v6M14 2 6 10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                </svg>
+                <span>单独阅读</span>
+              </button>
+              <button type="button" id="attach" class="btn-tool">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+                </svg>
+                <span>添加解读</span>
+              </button>
+              <button type="button" id="directory" class="btn-tool">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M2 4h4.5l1.5 1.5H14v7H2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter"/>
+                </svg>
+                <span>打开文件夹</span>
+              </button>
+              <input id="analysisFile" type="file" accept=".json" hidden>
+            </div>
+          </div>
+          <div class="preview-shell">
+            <iframe id="preview" title="离线分析报告" sandbox=""></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div id="searchPanel" class="panel-body search-stage" hidden>
+        <div class="search-header">
+          <div class="aris-mood mood-detective search-chibi" aria-hidden="true"></div>
+          <div class="search-controls">
+            <form id="search" class="search-form">
+              <label for="keyword" class="sr-only">搜索聊天关键词</label>
+              <input type="search" id="keyword" class="search-input" placeholder="输入关键词，定位原话与上下文…">
+              <button type="submit" class="btn-search">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M10.5 10.5L14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+                </svg>
+                <span>检索原文</span>
+              </button>
+            </form>
+            <p id="matches" class="search-matches" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="messages" class="messages-log" aria-label="聊天原文检索结果"></div>
+      </div>
+    </section>
+
+    <section id="onboard" class="onboard" hidden>
+      <div class="onboard-visual">
+        <div class="onboard-visual-copy">
+          <span class="onboard-kicker">AFTER-SCHOOL RECORD // ARCHIVE 01</span>
+          <p class="onboard-mood-line">Sensei，放学了。要和爱丽丝一起读存档吗？</p>
+        </div>
+      </div>
+
+      <div class="onboard-body">
+        <div class="onboard-lead-col">
+          <span class="chapter-tag">CHAPTER 00 · 开始建档</span>
+          <h1>军师爱丽丝</h1>
+          <p class="onboard-desc">导入一段双人聊天记录，整理谁更常主动开口、对话走势与回复节奏，生成清晰耐读的离线报告，也可以随时回查原话。</p>
+          <div class="onboard-cta-row">
+            <button type="button" id="first" class="btn-first">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M8 2.5v8M4.5 6L8 2.5 11.5 6M2.5 11.5v2h11v-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+              </svg>
+              <span>选择聊天文件</span>
+            </button>
+            <span class="format-note">支持 JSON · TXT · Markdown · WeFlow · QQ 导出</span>
+          </div>
+        </div>
+
+        <div class="onboard-sample-col">
+          <div class="sample-head">
+            <div class="aris-mood mood-wave sample-chibi" aria-hidden="true"></div>
+            <div>
+              <strong>记录格式示意</strong>
+              <span>导入文本时，请填写自己的聊天昵称</span>
+            </div>
+          </div>
+          <pre class="sample">[2026-08-12 20:10] 我: 明天去看展吗？</pre>
+          <div class="sample-steps">
+            <span><i>01</i> 导入记录</span>
+            <span><i>02</i> 选择日期</span>
+            <span><i>03</i> 生成报告</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="wxPicker" aria-labelledby="wxTitle">
+  <div class="wx-banner">
+    <div><span>AL-1S　/　CHAT LOG</span><h2 id="wxTitle">Sensei，今天想分析谁？</h2></div>
+    <button id="wxClose" type="button" aria-label="关闭选择器">×</button>
+  </div>
+  <div class="wx-main">
+    <section id="chooseContact">
+      <form id="wxFind"><input type="search" placeholder="搜索昵称或备注" aria-label="微信联系人" maxlength="80" id="wxKeyword"><button type="submit">搜索</button></form>
+      <div class="wx-caption"><b id="wxCaption">最近单聊</b><span id="wxNumber"></span></div>
+      <div id="wxNames" aria-label="选择单聊"></div>
+    </section>
+    <section class="wx-action">
+      <div class="wx-choice"><div class="aris-mood mood-think" aria-hidden="true"></div><div><b id="wxPerson">等待选择</b><p id="wxScope">只读取选中的单聊</p></div></div>
+      <label for="wxAgent">分析方式</label>
+      <select id="wxAgent" aria-describedby="dataHint"></select>
+      <p id="dataHint"></p>
+      <label id="wxReread"><input id="wxFull" type="checkbox"> 重新核对全部历史</label>
+      <button type="button" id="wxGo" disabled>读取并生成报告</button>
+      <p class="wx-status" id="wxStatus" role="status"></p>
+        <button type="button" id="wxStats" hidden>先看已保存的统计</button>
+    </section>
+  </div>
+</dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <form id="upload" class="upload-form">
+    <div class="dialog-head">
+      <div class="dialog-head-left">
+        <div class="aris-mood mood-wave dialog-chibi" aria-hidden="true"></div>
+        <div>
+          <span class="dialog-kicker">IMPORT CHAT LOG</span>
+          <h2 id="dialogTitle">导入新的聊天档案</h2>
+        </div>
+      </div>
+      <button type="button" id="cancel" class="btn-cancel" aria-label="关闭导入窗口">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+          <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <label id="drop" class="dropzone" for="file">
+        <input id="file" type="file" accept=".md,.markdown,.txt,.json" class="sr-only">
+        <span class="drop-badge">SELECT / DROP FILE</span>
+        <strong id="filename" class="drop-filename">点击选择文件，或将聊天记录拖到这里</strong>
+        <span class="drop-hint">支持 .json / .md / .markdown / .txt</span>
+      </label>
+
+      <details class="import-guide">
+        <summary>Sensei，聊天文件该怎么准备？</summary>
+        <p>在已有的导出工具中选中一个联系人，选择全部日期，保存为 UTF-8 的 JSON 或带时间戳的文本。若已有文件，直接拖到上方即可。</p>
+        <p>微信支持 WeFlow、CipherTalk / ChatLab 的单聊导出。QQ 请选 CleanMessage JSON，并在下方填写本人的 QQ 号或 UID。</p>
+        <p>文本示例　<code>[2026-08-12 20:10] 我: 明天去看展吗？</code>　这时本人名称填「我」。加密数据库或整机备份不能直接导入。</p>
+      </details>
+
+      <div class="form-grid">
+        <div class="field-group field-full">
+          <label for="format">导出格式</label>
+          <select id="format">
+            <option value="auto">自动识别</option>
+            <option value="standard">标准 JSON</option>
+            <option value="md">带时间戳文本</option>
+            <option value="wecli">WeFlow CLI</option>
+            <option value="cipher">CipherTalk / ChatLab</option>
+            <option value="weflow">旧版 WeFlow</option>
+            <option value="qq">QQ Chat Exporter</option>
+            <option value="named">发送人 JSON</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="contact">联系人名称</label>
+          <input type="text" id="contact" placeholder="例如：小林" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label for="me">本人名称或 ID</label>
+          <input type="text" id="me" placeholder="记录中代表「我」的称呼" autocomplete="off">
+        </div>
+
+        <div class="field-group field-full">
+          <label for="cid">区分同名标识 <small>（可选）</small></label>
+          <input type="text" id="cid" placeholder="存在同名联系人时用于区隔档案" autocomplete="off">
+        </div>
+      </div>
+
+      <p id="error" class="form-error" role="alert"></p>
+    </div>
+
+    <div class="dialog-foot">
+      <span class="dialog-tip">导入后可在工作台按日期反复生成报告</span>
+      <button type="submit" id="submit" class="btn-submit">确认导入</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<section id="runCard" hidden aria-label="分析进度">
+  <div class="run-top">
+    <img class="run-aris" src="./aris-pixel.png" alt="">
+    <div class="run-subject">
+      <p id="runTag">AL-1S　/　分析任务</p>
+      <h2 id="runTitle" aria-live="polite">正在准备分析</h2>
+    </div>
+    <button type="button" id="runFold" aria-expanded="false" hidden>详情</button>
+  </div>
+  <div class="run-content">
+    <div class="run-time">
+      <div><span id="runEstimateLabel">预计还需</span><strong id="runEta">估算中…</strong></div>
+      <div id="runPct" aria-hidden="true">0%</div>
+    </div>
+    <div id="runBar" role="progressbar" aria-label="预估分析进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="runFill"></div>
+    </div>
+    <div id="runSteps" aria-label="分析步骤"></div>
+    <div class="run-facts">
+      <b id="runCount">正在核对任务</b><span id="runFinish"></span>
+    </div>
+    <div id="runNotice">爱丽丝会按处理速度调整预计时间。</div>
+  </div>
+</section>
+
+<div id="busy" class="busy-overlay" role="status" aria-live="polite" hidden>
+  <div class="busy-card">
+    <div class="aris-mood mood-think busy-chibi" aria-hidden="true"></div>
+    <div class="busy-copy">
+      <p class="busy-kicker">ARIS WORKING</p>
+      <span class="busy-text"></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

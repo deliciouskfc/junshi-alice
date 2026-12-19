@@ -1,0 +1,836 @@
+:root {
+  --paper: #FBF6EE;
+  --paper-2: #F3EBE0;
+  --paper-card: #FFFDF9;
+  --lavender-tint: #EFEAF5;
+  --apricot-tint: #FCEBDD;
+  --cyan-tint: #E5F7FA;
+
+  --ink: #192038;
+  --ink-2: #3C4663;
+  --ink-muted: #6C748F;
+  --border: #DDD2C3;
+  --border-ink: #273255;
+
+  --dusk-deep: #151B30;
+  --cyan: #149DB7;
+  --cyan-deep: #0C798E;
+  --cyan-bright: #3CE0F5;
+  --sunset: #E27A55;
+  --sunset-deep: #BF5633;
+  --sunset-gold: #F1AA6B;
+  --plum: #735FA3;
+
+  --font-sans: "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", "Yu Gothic UI", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(rgba(25, 32, 56, 0.055) 1px, transparent 1px) 0 0 / 20px 20px,
+    #F2EAE0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 920px;
+  margin: 24px auto 38px;
+  background: var(--paper);
+  border: 1.5px solid var(--border-ink);
+  box-shadow: 7px 7px 0 rgba(25, 32, 56, 0.1);
+  counter-reset: sec;
+  overflow: hidden;
+}
+
+/* Editorial Masthead */
+main > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 28px;
+  background: var(--dusk-deep);
+  color: #F4EFE7;
+  position: relative;
+}
+
+main > header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan-bright) 0%, var(--cyan-bright) 28%, var(--sunset) 28%, var(--sunset) 68%, #9881CA 68%, #9881CA 100%);
+}
+
+main > header strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #FFFDF8;
+}
+
+.logo, .brief::before, aside.aris-note::before, section:has(.labels) > h2::after, aside.shift::before, main > footer::before {
+  background-image: url('./aris-moods.png');
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+}
+
+.logo {
+  flex: 0 0 52px;
+  height: 52px;
+  background-position: 0 0;
+}
+
+main > header em {
+  font-style: normal;
+  text-wrap: balance;
+}
+
+main > header span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #BAC7E2;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cover: Cinematic Dusk Aris */
+.cover {
+  position: relative;
+  min-height: 294px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 34px 40px 32px;
+  color: #FFFDF9;
+  background-color: #161D35;
+  background-image: url('./aris-sunset.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 74% 42%;
+  border-bottom: 2px solid var(--border-ink);
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(16,22,42,.72), rgba(16,22,42,.65) 38%, rgba(16,22,42,.03) 64%, transparent 78%),
+    linear-gradient(0deg, rgba(16,22,42,.33), transparent 50%);
+  pointer-events: none;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  width: 44px;
+  height: 2px;
+  background: var(--sunset-gold);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.cover > * {
+  max-width: 57%;
+  position: relative;
+  z-index: 1;
+}
+
+.cover h1 {
+  margin: 0;
+  font-size: clamp(28px, 4.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  color: #FFFDF9;
+  text-shadow: 0 2px 14px rgba(10, 14, 30, 0.65);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.cover .kicker {
+  align-self: flex-start;
+  padding: 3px 10px;
+  background: rgba(14, 21, 41, 0.64);
+  border: 1px solid rgba(60, 224, 245, 0.45);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #A2F0FA;
+  font-variant-numeric: tabular-nums;
+}
+
+.cover .lead {
+  padding-left: 12px;
+  border-left: 3px solid var(--sunset-gold);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #FCE9D8;
+  text-shadow: 0 1px 8px rgba(10, 14, 30, 0.6);
+}
+
+.cover p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(232, 238, 252, 0.86);
+}
+
+/* KPI Strip */
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--paper-card);
+  border-bottom: 1.5px solid var(--border-ink);
+}
+
+.nums > div {
+  padding: 20px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  position: relative;
+}
+
+.nums > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.nums > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+}
+
+.nums > div:nth-child(1)::before { background: var(--cyan); }
+.nums > div:nth-child(2)::before { background: var(--sunset); }
+.nums > div:nth-child(3)::before { background: var(--plum); }
+
+.nums strong {
+  font-size: clamp(22px, 3vw, 31px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.nums small {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* Sections */
+main > section {
+  padding: 28px 34px 30px;
+  border-bottom: 1px solid var(--border);
+  counter-increment: sec;
+}
+
+main > section:nth-of-type(even) {
+  background: rgba(255, 253, 249, 0.56);
+}
+
+main > section:last-of-type {
+  border-bottom: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+section h2 {
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.head h2 {
+  margin-bottom: 0;
+}
+
+section h2::before {
+  content: counter(sec, decimal-leading-zero);
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  background: var(--ink);
+  color: var(--cyan-bright);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.head > span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+section h3 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+section p {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+section ul,
+section ol {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--ink-2);
+}
+
+section li + li {
+  margin-top: 6px;
+}
+
+section blockquote {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--cyan);
+  color: var(--ink-2);
+}
+
+/* Chibi Aris in Methodology Section Heading */
+section:has(.labels) > h2::after {
+  content: "";
+  margin-left: auto;
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  background-position: 100% 100%;
+}
+
+/* Legend & Dual Measures */
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 10px;
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+.legend span:first-child::before {
+  background: var(--cyan);
+}
+
+.legend span:last-child::before {
+  background: var(--sunset);
+}
+
+.measure {
+  margin-bottom: 15px;
+}
+
+.measure > div:first-child {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.measure > div:first-child b:first-child {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  color: var(--cyan-deep);
+}
+
+.measure > div:first-child span {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.measure > div:first-child b:last-child {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  color: var(--sunset-deep);
+}
+
+.track {
+  height: 12px;
+  background: var(--sunset);
+  border: 1px solid rgba(25, 32, 56, 0.16);
+  overflow: hidden;
+  position: relative;
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.55);
+}
+
+.track.blank {
+  background: repeating-linear-gradient(
+    -45deg,
+    #EAE1D4,
+    #EAE1D4 5px,
+    #F5EEE4 5px,
+    #F5EEE4 10px
+  );
+}
+
+/* Trend Bar Chart */
+.bars {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 12px 6px 0;
+  background:
+    linear-gradient(180deg, transparent 24%, rgba(25, 32, 56, 0.06) 24%, rgba(25, 32, 56, 0.06) 25%, transparent 25%, transparent 49%, rgba(25, 32, 56, 0.06) 49%, rgba(25, 32, 56, 0.06) 50%, transparent 50%, transparent 74%, rgba(25, 32, 56, 0.06) 74%, rgba(25, 32, 56, 0.06) 75%, transparent 75%),
+    var(--paper-card);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border-ink);
+}
+
+.bars g rect:nth-of-type(1) {
+  fill: var(--cyan);
+}
+
+.bars g rect:nth-of-type(2) {
+  fill: var(--sunset);
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monthly Table */
+.scroll {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--border-ink);
+  background: var(--paper-card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+thead th {
+  padding: 10px 14px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--lavender-tint);
+  border-bottom: 1.5px solid var(--border-ink);
+}
+
+thead th:first-child,
+tbody td:first-child {
+  text-align: left;
+  font-family: var(--font-mono);
+}
+
+tbody td {
+  padding: 9px 14px;
+  text-align: right;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:nth-child(even) td {
+  background: rgba(243, 235, 224, 0.44);
+}
+
+tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+aside.aris-note {
+  margin-top: 22px;
+  padding: 15px 18px;
+  background: linear-gradient(109deg,#e7ecfb,#f4ebf9 65%,#f9eee5);
+  border-left: 4px solid var(--plum);
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  column-gap: 16px;
+  align-items: center;
+  break-inside: avoid;
+}
+aside.aris-note::before {
+  content: "";
+  grid-row: 1 / 3;
+  width: clamp(56px,10vw,88px);
+  aspect-ratio: 1;
+  background-position: 100% 100%;
+}
+aside.aris-note strong { color:#5c4489; }
+aside.aris-note p { margin-top:3px; }
+aside.shift strong::after { content:" ✦"; }
+/* Shift Callout with Detective Chibi Aris */
+aside.shift {
+  margin-top: 18px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 3px;
+  align-items: center;
+  background: linear-gradient(90deg, var(--apricot-tint) 0%, var(--paper-card) 68%, var(--lavender-tint) 100%);
+  border: 1.5px solid var(--border-ink);
+  border-left: 4px solid var(--sunset);
+}
+
+aside.shift::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 82px;
+  height: 82px;
+  background-position: 100% 0;
+}
+
+aside.shift strong {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sunset-deep);
+}
+
+aside.shift p {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+/* Reply Latency Pair */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pair > div {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.pair > div:first-child {
+  border-left: 4px solid var(--cyan);
+  background: linear-gradient(135deg, var(--cyan-tint) 0%, var(--paper-card) 58%);
+}
+
+.pair > div:last-child {
+  border-left: 4px solid var(--sunset);
+  background: linear-gradient(135deg, var(--apricot-tint) 0%, var(--paper-card) 58%);
+}
+
+.pair b {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.pair > div:first-child b {
+  color: var(--cyan-deep);
+}
+
+.pair > div:last-child b {
+  color: var(--sunset-deep);
+}
+
+.pair small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* Message Type Labels */
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.labels span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 5px 12px;
+  background: var(--paper-card);
+  border: 1px solid var(--border-ink);
+  font-size: 13px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.labels b {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--cyan-deep);
+}
+
+/* Footer Colophon with Happy Heart Chibi Aris */
+main > footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 20px;
+  padding: 24px 32px;
+  background: linear-gradient(90deg, var(--dusk-deep) 0%, #242949 100%);
+  border-top: 3px solid var(--cyan-bright);
+  color: #C7D2EC;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+
+main > footer::before {
+  content: "";
+  grid-row: 1 / 3;
+  width: 98px;
+  height: 98px;
+  background-position: 0 100%;
+}
+
+.signoff { font: 600 15px/1.75 var(--font-sans); color: #fff8ef; }
+.signoff b { display: inline-block; margin-left: 1em; color: #93e8f5; font-size: 13px; }
+footer small { font-size: 11.5px; color:#b5bfda; overflow-wrap:anywhere; }
+article, details { overflow-wrap: anywhere; }
+article summary { cursor: pointer; color: var(--cyan-deep); margin: 6px 0; }
+.bars { min-height: 109px; }
+@media (max-width: 789px) {
+  main > header span { display: none; }
+  main > header strong { letter-spacing: 0; font-size: 14px; line-height: 1.65; }
+  .cover h1 { font-size: 29px; }
+  .cover .kicker { font-size: 11px; }
+}
+
+/* Seamless integration inside iframe / medium viewports */
+@media (max-width: 940px) {
+  main {
+    margin: 0 auto;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    box-shadow: none;
+  }
+}
+
+/* Mobile Layout: Never crop Aris's face on Cover */
+@media (max-width: 600px) {
+  main > header {
+    padding: 11px 18px;
+  }
+
+  .cover {
+    min-height: 0;
+    padding: 204px 20px 24px;
+    background-size: auto 202px;
+    background-position: 80% top;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, transparent 128px, #161d35 202px);
+  }
+
+  .cover > * {
+    max-width: 100%;
+  }
+
+  .nums {
+    grid-template-columns: 1fr;
+  }
+
+  .nums > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  main > section {
+    padding: 22px 18px 24px;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+  }
+
+  aside.shift {
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 12px 14px;
+  }
+
+  aside.shift::before {
+    width: 48px;
+    height: 48px;
+  }
+
+  main > footer {
+    padding: 14px 18px;
+    gap: 12px;
+  }
+
+  main > footer::before {
+    grid-row: 1;
+    width: 72px;
+    height: 72px;
+  }
+  .signoff { font-size: 13.5px; }
+  .signoff b { display: block; margin: 0; }
+  footer small { grid-column: 1 / -1; font-size: 10px; }
+}
+
+.brief {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:22px;padding:26px 34px;background:linear-gradient(110deg,#e7f6fc,#f3eafa 58%,#ffeddb);border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.brief::before {content:"";width:clamp(60px,12vw,112px);aspect-ratio:1;background-position:100% 0}
+.brief b {font-size:12px;color:#5a467e;letter-spacing:1px}
+.brief h2 {font-size:20px;margin:4px 0}
+.brief p {margin:6px 0}
+.brief small {color:#535777}
+.tri {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tri>div {border-top:4px solid var(--cyan);background:var(--cyan-tint);padding:14px 16px}
+.tri>div:first-child {background:var(--apricot-tint);border-color:var(--sunset)}
+.tri>div:last-child {background:var(--lavender-tint);border-color:var(--plum)}
+.tri strong {display:block;font-size:clamp(18px,4vw,28px)}
+.tri span,.tri small {font-size:12px;color:#505a70;font-weight:400}
+.ai article p {margin:5px 0}
+.signal {margin:10px 0 0;background:#fffdf9;border:1px solid var(--border);padding:10px 14px}
+.signal>summary {cursor:pointer;color:#283354;font-weight:700}
+.quote {font-size:13px;padding:0 8px 2px}
+.quote p {font-size:13px;white-space:pre-wrap;padding:6px 9px;background:#edf0f6}
+.ai h3 {border-left:3px solid var(--sunset-gold);padding-left:9px}
+@media(max-width:600px){
+ .brief {gap:12px;padding:18px}
+ .brief::before {align-self:start}
+ .tri {grid-template-columns:1fr;gap:7px}
+ .tri>div {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px}
+ .tri strong {font-size:16px}
+}
+/* Print Readability */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html, body {
+    background: #FFFFFF;
+  }
+
+  main {
+    max-width: none;
+    margin: 0;
+    border: 1px solid var(--border-ink);
+    box-shadow: none;
+  }
+
+  .cover {
+    min-height: 220px;
+    break-inside: avoid;
+  }
+
+  .nums,
+  main > section,
+  .pair,
+  aside.shift,
+  tr,
+  main > footer {
+    break-inside: avoid;
+  }
+
+  .scroll {
+    overflow: visible;
+  }
+}
